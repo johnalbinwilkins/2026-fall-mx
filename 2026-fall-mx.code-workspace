@@ -11,6 +11,8 @@
       "html"
     ],
     "editor.wordWrapIndicator": true,
-    "editor.wordWrap": "on"
+    "editor.wordWrap": "on",
+    "workbench.editor.enablePreview": false,
+    "html.autoClosingTags": false
   }
 }
