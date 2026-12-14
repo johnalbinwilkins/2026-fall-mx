@@ -76,6 +76,14 @@ function disableCalcButtons() {
   }
 }
 
+function enableCalcButtons() {
+  i = 0;
+  while (i < calcButtons.length) {
+    calcButtons[i].disabled = false;
+    i++;
+  }
+}
+
 function randomInteger(low, high) {
   return Math.floor(low + Math.random() * (high - low + 1));
 }
@@ -91,6 +99,19 @@ function show(element) {
 //
 // EVENT LISTENERS
 //
+
+function pressButton(event) {
+  let button = event.target;
+  let textContent = button.textContent;
+
+  if (textContent === "C") {
+    display.guess.textContent = "";
+  } else if (textContent === "GO") {
+    // Check answer
+  } else {
+    display.guess.textContent = display.guess.textContent + textContent;
+  }
+}
 
 function playRandomClick() {
   const randomNumber = Math.floor(clickSounds.length * Math.random());
@@ -147,6 +168,7 @@ function nextQuestion() {
   show(display.number2);
   show(display.equal);
   show(display.guess);
+  enableCalcButtons();
 }
 
 function setup() {
@@ -161,6 +183,13 @@ function setup() {
     i++;
   }
 
+  i = 0;
+  while(i < calcButtons.length) {
+    calcButtons[i].addEventListener("click", pressButton);
+
+    i++;
+  }
+  
   hideAllDisplayElements();
   disableCalcButtons();
 
