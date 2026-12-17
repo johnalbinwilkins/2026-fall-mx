@@ -5,15 +5,16 @@ const TOTAL_QUESTIONS = 10;
 const TOTAL_ATTEMPTS = 3;
 let math = "add";
 let difficulty = "easy";
-
 let i;
-const audioElements = document.querySelectorAll("audio");
 
+// Find all audio elements.
+const audioElements = document.querySelectorAll("audio");
 const audio = {
   error: null,
   success: null,
 };
 const clickSounds = [];
+// Add all the audio elements to the audio object or to clickSounds.
 i = 0;
 while (i < audioElements.length) {
   const audioElement = audioElements[i];
@@ -49,6 +50,7 @@ console.log("sidebar", sidebar);
 // HELPER FUNCTIONS
 //
 
+// Returns a new object with properties set to the IDs of the given elements.
 function makeObjectUsingList(list) {
   const container = {};
   i = 0;
@@ -60,6 +62,7 @@ function makeObjectUsingList(list) {
   return container;
 }
 
+// Hides all display elements.
 function hideAllDisplayElements() {
   i = 0;
   while (i < displayElements.length) {
@@ -68,6 +71,7 @@ function hideAllDisplayElements() {
   }
 }
 
+// Disable all Little Professor buttons.
 function disableCalcButtons() {
   i = 0;
   while (i < calcButtons.length) {
@@ -76,6 +80,7 @@ function disableCalcButtons() {
   }
 }
 
+// Enable all Little Professor buttons.
 function enableCalcButtons() {
   i = 0;
   while (i < calcButtons.length) {
@@ -84,14 +89,17 @@ function enableCalcButtons() {
   }
 }
 
+// Returns a whole number between the given low and high numbers.
 function randomInteger(low, high) {
   return Math.floor(low + Math.random() * (high - low + 1));
 }
 
+// Hides an element by adding the "hide" class to it.
 function hide(element) {
   element.classList.add("hide");
 }
 
+// Shows an element by removing the "hide" class from it.
 function show(element) {
   element.classList.remove("hide");
 }
@@ -145,9 +153,11 @@ function answerQuestion() {
 }
 
 function startGame() {
+  // Swap forms.
   hide(sidebar.startForm);
   show(sidebar.nextForm);
 
+  // Reset score and question number.
   score = 0;
   sidebar.score.textContent = score;
   question = 1;
@@ -174,12 +184,14 @@ function nextQuestion() {
     high = 100;
   }
 
+  // Generate a math question.
   if (math === "add") {
     number1 = randomInteger(low, high);
     number2 = randomInteger(low, high);
     answer = number1 + number2;
   }
 
+  // Display the math problem.
   display.number1.textContent = number1;
   display.number2.textContent = number2;
   display.answer.textContent = answer;
@@ -193,11 +205,15 @@ function nextQuestion() {
 }
 
 function setup() {
+  // Add event listeners to buttons.
   i = 0;
   while (i < allButtons.length) {
     let button = allButtons[i];
+
+    // Make all buttons make a clicking sound
     button.addEventListener("click", playRandomClick);
 
+    // Add additional actions to start and next buttons.
     if (button.id === "startButton") {
       button.addEventListener("click", startGame);
     }
@@ -207,6 +223,7 @@ function setup() {
     i++;
   }
 
+  // Add event listeners to Little Professor buttons.
   i = 0;
   while (i < calcButtons.length) {
     calcButtons[i].addEventListener("click", pressButton);
@@ -216,8 +233,8 @@ function setup() {
   hideAllDisplayElements();
   disableCalcButtons();
 
+  // Setup sidebar
   hide(sidebar.win);
-  // sidebarElements[1].classList.add("hide");
   hide(sidebar.nextForm);
 }
 setup();
