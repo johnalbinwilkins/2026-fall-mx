@@ -124,7 +124,7 @@ function playRandomClick() {
 //
 
 function answerQuestion() {
-  let guess = Number.parseInt( display.guess.textContent );
+  let guess = Number.parseInt(display.guess.textContent);
   if (guess === answer) {
     if (attempt === 1) {
       score++;
@@ -208,12 +208,11 @@ function setup() {
   }
 
   i = 0;
-  while(i < calcButtons.length) {
+  while (i < calcButtons.length) {
     calcButtons[i].addEventListener("click", pressButton);
-
     i++;
   }
-  
+
   hideAllDisplayElements();
   disableCalcButtons();
 
