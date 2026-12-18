@@ -163,7 +163,7 @@ function answerQuestion() {
     } else {
       show(display.try);
       disableCalcButtons();
-      const clearButton = document.getElementById('clear');
+      const clearButton = document.getElementById("clear");
       clearButton.disabled = false;
     }
   }
