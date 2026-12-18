@@ -169,6 +169,7 @@ function answerQuestion() {
   }
 
   if (question > TOTAL_QUESTIONS) {
+    // Swap forms.
     hide(sidebar.nextForm);
     show(sidebar.startForm);
   }
@@ -227,13 +228,16 @@ function nextQuestion() {
   enableCalcButtons();
 }
 
+//
+// LOAD GAME
+//
+
 function setup() {
-  // Add event listeners to buttons.
+  // Add event listener to all buttons so they make a clicking sound.
   i = 0;
   while (i < allButtons.length) {
     let button = allButtons[i];
 
-    // Make all buttons make a clicking sound
     button.addEventListener("click", playRandomClick);
 
     // Add additional actions to start and next buttons.
