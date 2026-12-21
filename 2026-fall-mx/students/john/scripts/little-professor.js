@@ -231,6 +231,7 @@ function nextQuestion() {
   if (math === "subtract") {
     number1 = randomInteger(low, high);
     number2 = randomInteger(low, high);
+    // Prevent negative numbers.
     if (number2 > number1) {
       let oldNumber1 = number1;
       number1 = number2;
@@ -291,6 +292,7 @@ function setup() {
     i++;
   }
 
+  // Add event listener to start form and start/next buttons.
   sidebar.startForm.addEventListener("change", changeSettings);
 
   hideAllDisplayElements();
